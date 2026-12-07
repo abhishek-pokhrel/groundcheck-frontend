@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GroundCheck: Log in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#1F4FB8}a:hover{color:#163A8A}
+.btn{font:500 15px/1 'IBM Plex Sans',sans-serif;border-radius:6px;padding:12px 16px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.field{width:100%;box-sizing:border-box;border:1px solid #9CA3AF;border-radius:6px;padding:10px 12px;font:400 15px/1.4 'IBM Plex Sans',sans-serif;color:#111827;background:#fff;min-height:44px}
+.btn:focus-visible,.field:focus-visible,a:focus-visible{outline:3px solid #1F4FB8;outline-offset:2px}
+.tab{flex:1;text-align:center;padding:10px;border-radius:5px;font:500 14px/1 'IBM Plex Sans',sans-serif;color:#374151;text-decoration:none;min-height:40px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #F3F4F6; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px; box-sizing: border-box; gap: 28px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111827">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#111827"></rect><path d="M7 12.3l3.2 3.1L17 8.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-size: 20px; font-weight: 700">GroundCheck</span>
+</a>
+<main style="width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 4px; background: #F3F4F6; padding: 4px; border-radius: 8px">
+<a class="tab" href="#" aria-current="page" style="background: #FFFFFF; color: #111827; box-shadow: 0 0 0 1px #E5E7EB">Log in</a>
+<a class="tab" href="#">Sign up</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">Welcome back</h1>
+<p style="margin: 0; font-size: 14px; color: #4B5563; line-height: 1.5">Check an AI answer against your own documents.</p>
+</div>
+<form style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="em" style="font-size: 13px; font-weight: 600; color: #374151">Work email</label><input id="em" class="field" type="email" value="priya.shah@northwind.com" autocomplete="email"></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><label for="pw" style="font-size: 13px; font-weight: 600; color: #374151">Password</label><a href="#" style="font-size: 13px">Forgot password?</a></div>
+<input id="pw" class="field" type="password" value="password123" autocomplete="current-password">
+</div>
+<button class="btn" type="submit" style="background: #111827; color: #FFFFFF; border: 1px solid #111827; width: 100%; margin-top: 4px">Log in</button>
+</form>
+<p style="margin: 0; font-size: 13px; color: #4B5563; text-align: center">New here? <a href="#">Create an account</a> with your email.</p>
+</main>
+<p style="margin: 0; font-size: 12px; color: #4B5563">Your documents stay private to your account.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

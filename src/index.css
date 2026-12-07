@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+/* Design tokens from docs/design (direction B, "Instrument"). Use these names, never raw hex. */
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink: #111827;
+  --color-text: #374151;
+  --color-muted: #4b5563;
+  --color-subtle: #6b7280;
+  --color-line: #e5e7eb;
+  --color-page: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-hover: #f9fafb;
+  --color-selected: #eef2fa;
+  --color-link: #1f4fb8;
+  --color-link-hover: #163a8a;
+  --color-field: #9ca3af;
+  --color-info-bg: #eef2fa;
+  --color-info-line: #c7d3ee;
+  --color-info-text: #1e3a72;
+
+  --color-supported: #1d6b3f;
+  --color-supported-bg: #e8f3ec;
+  --color-supported-sel: #cfe6d7;
+  --color-contradicted: #b3261e;
+  --color-contradicted-bg: #fcebe9;
+  --color-contradicted-sel: #f7d3cf;
+  --color-notfound: #8a5300;
+  --color-notfound-bg: #fdf3dd;
+  --color-notfound-sel: #f8e2ae;
+
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-badge: 4px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-page);
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--color-link);
+  }
+  a:hover {
+    color: var(--color-link-hover);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  /* Touch targets are at least 44px (design requirement). */
+  button,
+  [role='button'] {
+    min-height: 44px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: var(--radius-btn);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+  .btn-primary:disabled {
+    background: var(--color-line);
+    border-color: var(--color-line);
+    color: var(--color-muted);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    border-color: var(--color-field);
+    color: var(--color-ink);
+  }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-field);
+    border-radius: var(--radius-btn);
+    background: var(--color-surface);
+    padding: 0.625rem 0.75rem;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: var(--color-subtle);
+  }
+  .field:disabled {
+    background: var(--color-hover);
+    color: var(--color-muted);
+  }
+
+  /* ---- Result page: highlighted claims (design B) ---- */
+  .claim {
+    display: inline;
+    min-height: 0;
+    margin: 0 0.25em 0 0;
+    padding: 1px 3px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    color: var(--color-ink);
+    cursor: pointer;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .claim sup {
+    margin-right: 4px;
+    font: 600 11px/1 var(--font-mono);
+    vertical-align: 3px;
+  }
+  .claim-supported {
+    background: var(--color-supported-bg);
+    text-decoration-color: var(--color-supported);
+    text-decoration-style: solid;
+  }
+  .claim-supported sup {
+    color: var(--color-supported);
+  }
+  .claim-contradicted {
+    background: var(--color-contradicted-bg);
+    text-decoration-color: var(--color-contradicted);
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1.5px;
+  }
+  .claim-contradicted sup {
+    color: var(--color-contradicted);
+  }
+  .claim-notfound {
+    background: var(--color-notfound-bg);
+    text-decoration-color: var(--color-notfound);
+    text-decoration-style: dashed;
+  }
+  .claim-notfound sup {
+    color: var(--color-notfound);
+  }
+  .claim-supported:hover,
+  .claim-supported.is-selected {
+    background: var(--color-supported-sel);
+  }
+  .claim-contradicted:hover,
+  .claim-contradicted.is-selected {
+    background: var(--color-contradicted-sel);
+  }
+  .claim-notfound:hover,
+  .claim-notfound.is-selected {
+    background: var(--color-notfound-sel);
+  }
+  .claim.is-selected {
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  .claim-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 132px 64px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .claim-row:hover {
+    background: var(--color-hover);
+  }
+  .claim-row.is-selected {
+    background: var(--color-selected);
+    box-shadow: inset 3px 0 0 var(--color-ink);
+  }
+
+  /* NLI probability bars */
+  .bar {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .bar::-webkit-progress-bar {
+    background: var(--color-line);
+    border-radius: 2px;
+  }
+  .bar-e::-webkit-progress-value {
+    background: var(--color-supported);
+  }
+  .bar-e::-moz-progress-bar {
+    background: var(--color-supported);
+  }
+  .bar-n::-webkit-progress-value {
+    background: var(--color-subtle);
+  }
+  .bar-n::-moz-progress-bar {
+    background: var(--color-subtle);
+  }
+  .bar-c::-webkit-progress-value {
+    background: var(--color-contradicted);
+  }
+  .bar-c::-moz-progress-bar {
+    background: var(--color-contradicted);
+  }
+}
+
+@layer components {
+  /* Indeterminate progress bar for a running check */
+  .progress-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-line);
+  }
+  .progress-bar {
+    height: 100%;
+    width: 40%;
+    border-radius: 2px;
+    background: var(--color-ink);
+    animation: progress-slide 1.4s ease-in-out infinite;
+  }
+  @keyframes progress-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar {
+      animation: none;
+      width: 100%;
+      opacity: 0.4;
+    }
+  }
+}
